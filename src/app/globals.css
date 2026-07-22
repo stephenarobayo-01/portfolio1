@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #0a1f44;
+  --color-navy-deep: #061431;
+  --color-navy-light: #13306b;
+  --color-accent: #f7941d;
+  --color-accent-yellow: #ffc247;
+  --color-cream: #fdf8f0;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: #1a2333;
+}
+
+/* ---------- animations ---------- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 148, 29, 0.45); }
+  70% { box-shadow: 0 0 0 14px rgba(247, 148, 29, 0); }
+}
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+
+.anim-fade-up { animation: fadeUp 0.7s ease both; }
+.anim-fade-up-1 { animation: fadeUp 0.7s 0.12s ease both; }
+.anim-fade-up-2 { animation: fadeUp 0.7s 0.24s ease both; }
+.anim-fade-up-3 { animation: fadeUp 0.7s 0.36s ease both; }
+.anim-fade-in { animation: fadeIn 0.9s ease both; }
+.anim-float { animation: floaty 5s ease-in-out infinite; }
+.anim-glow { animation: pulseGlow 2.4s infinite; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card-lift {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -18px rgba(10, 31, 68, 0.35);
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #f7941d, #ffc247);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
